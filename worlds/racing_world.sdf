@@ -1,0 +1,136 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <!-- Racing world for a 30 m/s figure-eight.
+       Track: x = A sin(t), y = B sin(2t) with A = 130, B = 42 (set in manual_control.py).
+       Gates stand at x = +-130 m, y = 0, 3 m wide, opening faces +-y.  -->
+  <world name="fpv_racing_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-imu-system"
+        name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- 1 km x 1 km ground: the course is about 260 m x 170 m -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>1000 1000</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>1000 1000</size></plane></geometry>
+          <material>
+            <ambient>0.25 0.28 0.25 1</ambient>
+            <diffuse>0.32 0.35 0.32 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://fpv_racer</uri>
+      <name>fpv_racer</name>
+      <pose>0 0 0.25 0 0 0</pose>
+    </include>
+
+    <!-- Exactly two gates: one at each end of the figure-eight. -->
+    <model name="gate_left_loop">
+      <static>true</static>
+      <pose>-130.000 0.000 1.25 0 0 -1.57080</pose>
+      <link name="frame">
+        <visual name="left_visual">
+          <pose>0 1.56 0 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.0</size></box></geometry>
+          <material><ambient>0.05 0.35 0.95 1</ambient><diffuse>0.05 0.35 0.95 1</diffuse></material>
+        </visual>
+        <collision name="left_collision">
+          <pose>0 1.56 0 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.0</size></box></geometry>
+        </collision>
+        <visual name="right_visual">
+          <pose>0 -1.56 0 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.0</size></box></geometry>
+          <material><ambient>0.05 0.35 0.95 1</ambient><diffuse>0.05 0.35 0.95 1</diffuse></material>
+        </visual>
+        <collision name="right_collision">
+          <pose>0 -1.56 0 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.0</size></box></geometry>
+        </collision>
+        <visual name="top_visual">
+          <pose>0 0 0.94 0 0 0</pose>
+          <geometry><box><size>0.12 3.24 0.12</size></box></geometry>
+          <material><ambient>0.05 0.35 0.95 1</ambient><diffuse>0.05 0.35 0.95 1</diffuse></material>
+        </visual>
+        <collision name="top_collision">
+          <pose>0 0 0.94 0 0 0</pose>
+          <geometry><box><size>0.12 3.24 0.12</size></box></geometry>
+        </collision>
+        <visual name="bottom_visual">
+          <pose>0 0 -0.94 0 0 0</pose>
+          <geometry><box><size>0.12 3.24 0.12</size></box></geometry>
+          <material><ambient>0.05 0.35 0.95 1</ambient><diffuse>0.05 0.35 0.95 1</diffuse></material>
+        </visual>
+        <collision name="bottom_collision">
+          <pose>0 0 -0.94 0 0 0</pose>
+          <geometry><box><size>0.12 3.24 0.12</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name="gate_right_loop">
+      <static>true</static>
+      <pose>130.000 0.000 1.25 0 0 -1.57080</pose>
+      <link name="frame">
+        <visual name="left_visual">
+          <pose>0 1.56 0 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.0</size></box></geometry>
+          <material><ambient>0.95 0.25 0.05 1</ambient><diffuse>0.95 0.25 0.05 1</diffuse></material>
+        </visual>
+        <collision name="left_collision">
+          <pose>0 1.56 0 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.0</size></box></geometry>
+        </collision>
+        <visual name="right_visual">
+          <pose>0 -1.56 0 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.0</size></box></geometry>
+          <material><ambient>0.95 0.25 0.05 1</ambient><diffuse>0.95 0.25 0.05 1</diffuse></material>
+        </visual>
+        <collision name="right_collision">
+          <pose>0 -1.56 0 0 0 0</pose>
+          <geometry><box><size>0.12 0.12 2.0</size></box></geometry>
+        </collision>
+        <visual name="top_visual">
+          <pose>0 0 0.94 0 0 0</pose>
+          <geometry><box><size>0.12 3.24 0.12</size></box></geometry>
+          <material><ambient>0.95 0.25 0.05 1</ambient><diffuse>0.95 0.25 0.05 1</diffuse></material>
+        </visual>
+        <collision name="top_collision">
+          <pose>0 0 0.94 0 0 0</pose>
+          <geometry><box><size>0.12 3.24 0.12</size></box></geometry>
+        </collision>
+        <visual name="bottom_visual">
+          <pose>0 0 -0.94 0 0 0</pose>
+          <geometry><box><size>0.12 3.24 0.12</size></box></geometry>
+          <material><ambient>0.95 0.25 0.05 1</ambient><diffuse>0.95 0.25 0.05 1</diffuse></material>
+        </visual>
+        <collision name="bottom_collision">
+          <pose>0 0 -0.94 0 0 0</pose>
+          <geometry><box><size>0.12 3.24 0.12</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+  </world>
+</sdf>

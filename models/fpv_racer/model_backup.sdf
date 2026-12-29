@@ -1,0 +1,416 @@
+
+<?xml version="1.0"?>
+<sdf version="1.9">
+
+  <model name="fpv_racer">
+
+    <pose>0 0 0.25 0 0 0</pose>
+
+    <self_collide>false</self_collide>
+    <static>false</static>
+
+    <!-- ================================= -->
+    <!-- MAIN DRONE FRAME                  -->
+    <!-- ================================= -->
+
+    <link name="base_link">
+
+      <inertial>
+        <mass>0.62</mass>
+        <inertia>
+          <ixx>0.003</ixx>
+          <iyy>0.003</iyy>
+          <izz>0.005</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <!-- Central body -->
+
+      <visual name="body_visual">
+        <geometry>
+          <box>
+            <size>0.12 0.08 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
+        </material>
+      </visual>
+
+      <collision name="body_collision">
+        <geometry>
+          <box>
+            <size>0.12 0.08 0.025</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <!-- Four X-frame arms -->
+
+      <visual name="arm_front_left">
+        <pose>0.055 0.055 0 0 0 0.7854</pose>
+        <geometry>
+          <box>
+            <size>0.155 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.12 0.12 0.14 1</ambient>
+          <diffuse>0.2 0.2 0.22 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="arm_front_right">
+        <pose>0.055 -0.055 0 0 0 -0.7854</pose>
+        <geometry>
+          <box>
+            <size>0.155 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.12 0.12 0.14 1</ambient>
+          <diffuse>0.2 0.2 0.22 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="arm_rear_right">
+        <pose>-0.055 -0.055 0 0 0 0.7854</pose>
+        <geometry>
+          <box>
+            <size>0.155 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.12 0.12 0.14 1</ambient>
+          <diffuse>0.2 0.2 0.22 1</diffuse>
+        </material>
+      </visual>
+
+      <visual name="arm_rear_left">
+        <pose>-0.055 0.055 0 0 0 -0.7854</pose>
+        <geometry>
+          <box>
+            <size>0.155 0.018 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.12 0.12 0.14 1</ambient>
+          <diffuse>0.2 0.2 0.22 1</diffuse>
+        </material>
+      </visual>
+
+    </link>
+
+    <!-- ================================= -->
+    <!-- MOTOR 1 - FRONT LEFT              -->
+    <!-- ================================= -->
+
+    <link name="rotor_0">
+      <pose>0.11 0.11 0.018 0 0 0</pose>
+
+      <inertial>
+        <mass>0.02</mass>
+        <inertia>
+          <ixx>0.00001</ixx>
+          <iyy>0.00001</iyy>
+          <izz>0.00002</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="propeller">
+        <pose>0 0 0.015 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0635</radius>
+            <length>0.003</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.6 0.9 0.8</ambient>
+          <diffuse>0.1 0.6 0.9 0.8</diffuse>
+        </material>
+      </visual>
+
+      <collision name="motor_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.015</radius>
+            <length>0.025</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_0</child>
+      <pose>0.11 0.11 0.018 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- ================================= -->
+    <!-- MOTOR 2 - FRONT RIGHT             -->
+    <!-- ================================= -->
+
+    <link name="rotor_1">
+      <pose>0.11 -0.11 0.018 0 0 0</pose>
+      <inertial>
+        <mass>0.02</mass>
+        <inertia>
+          <ixx>0.00001</ixx>
+          <iyy>0.00001</iyy>
+          <izz>0.00002</izz>
+        </inertia>
+      </inertial>
+      <visual name="propeller">
+        <pose>0 0 0.015 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0635</radius>
+            <length>0.003</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.9 0.3 0.1 0.8</ambient>
+          <diffuse>0.9 0.3 0.1 0.8</diffuse>
+        </material>
+      </visual>
+      <collision name="motor_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.015</radius>
+            <length>0.025</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_1</child>
+      <pose>0.11 -0.11 0.018 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- ================================= -->
+    <!-- MOTOR 3 - REAR RIGHT              -->
+    <!-- ================================= -->
+
+    <link name="rotor_2">
+      <pose>-0.11 -0.11 0.018 0 0 0</pose>
+      <inertial>
+        <mass>0.02</mass>
+        <inertia>
+          <ixx>0.00001</ixx>
+          <iyy>0.00001</iyy>
+          <izz>0.00002</izz>
+        </inertia>
+      </inertial>
+      <visual name="propeller">
+        <pose>0 0 0.015 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0635</radius>
+            <length>0.003</length>
+          </cylinder>
+        </geometry>
+      </visual>
+      <collision name="motor_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.015</radius>
+            <length>0.025</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_2</child>
+      <pose>-0.11 -0.11 0.018 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- ================================= -->
+    <!-- MOTOR 4 - REAR LEFT               -->
+    <!-- ================================= -->
+
+    <link name="rotor_3">
+      <pose>-0.11 0.11 0.018 0 0 0</pose>
+      <inertial>
+        <mass>0.02</mass>
+        <inertia>
+          <ixx>0.00001</ixx>
+          <iyy>0.00001</iyy>
+          <izz>0.00002</izz>
+        </inertia>
+      </inertial>
+      <visual name="propeller">
+        <pose>0 0 0.015 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0635</radius>
+            <length>0.003</length>
+          </cylinder>
+        </geometry>
+      </visual>
+      <collision name="motor_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.015</radius>
+            <length>0.025</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_3</child>
+      <pose>-0.11 0.11 0.018 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- ================================= -->
+    <!-- FOUR MOTOR SYSTEMS                -->
+    <!-- ================================= -->
+
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+            name="gz::sim::systems::MulticopterMotorModel">
+
+      <robotNamespace>fpv_racer</robotNamespace>
+      <jointName>fpv_racer/rotor_0_joint</jointName>
+      <linkName>fpv_racer/rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+
+      <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
+      <actuator_number>0</actuator_number>
+
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+
+      <motorSpeedPubTopic>motor_speed/0</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+            name="gz::sim::systems::MulticopterMotorModel">
+
+      <robotNamespace>fpv_racer</robotNamespace>
+      <jointName>fpv_racer/rotor_1_joint</jointName>
+      <linkName>fpv_racer/rotor_1</linkName>
+      <turningDirection>ccw</turningDirection>
+
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+
+      <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
+      <actuator_number>1</actuator_number>
+
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+
+      <motorSpeedPubTopic>motor_speed/1</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+            name="gz::sim::systems::MulticopterMotorModel">
+
+      <robotNamespace>fpv_racer</robotNamespace>
+      <jointName>fpv_racer/rotor_2_joint</jointName>
+      <linkName>fpv_racer/rotor_2</linkName>
+      <turningDirection>cw</turningDirection>
+
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+
+      <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
+      <actuator_number>2</actuator_number>
+
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+
+      <motorSpeedPubTopic>motor_speed/2</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+            name="gz::sim::systems::MulticopterMotorModel">
+
+      <robotNamespace>fpv_racer</robotNamespace>
+      <jointName>fpv_racer/rotor_3_joint</jointName>
+      <linkName>fpv_racer/rotor_3</linkName>
+      <turningDirection>cw</turningDirection>
+
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>8.54858e-06</motorConstant>
+      <momentConstant>0.016</momentConstant>
+
+      <commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
+      <actuator_number>3</actuator_number>
+
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+
+      <motorSpeedPubTopic>motor_speed/3</motorSpeedPubTopic>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+
+    </plugin>
+
+  </model>
+</sdf>
